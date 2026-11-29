@@ -70,6 +70,7 @@ vim.api.nvim_create_user_command("CmdSlots", function()
 
 	vim.api.nvim_out_write(table.concat(lines, "\n") .. "\n")
 end, {})
+vim.api.nvim_create_user_command("CS", "CmdSlots", {})
 
 -- Parse the given lines as compiler errors and populate the quickfix list
 local function lines_to_quickfix(lines)

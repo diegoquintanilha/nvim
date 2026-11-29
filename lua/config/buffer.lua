@@ -88,6 +88,7 @@ vim.api.nvim_create_user_command("BufferSlots", function()
 
 	vim.api.nvim_out_write(table.concat(lines, "\n") .. "\n")
 end, {})
+vim.api.nvim_create_user_command("BS", "BufferSlots", {})
 
 -- Store current buffer in q, w, e or r
 vim.keymap.set("n", "<LEADER>bq", function() store_buffer("q") end)
