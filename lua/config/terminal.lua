@@ -2,8 +2,8 @@
 local stored_commands = {
 	z = nil,
 	x = nil,
-	c = "g++ main.cpp -o app.exe && app.exe",
-	-- c = "g++ main.cpp -o app && ./app",
+	c = "g++ main.cpp -std=c++23 -o app.exe && app.exe",
+	-- c = "g++ main.cpp -std=c++23 -o app && ./app",
 	v = nil,
 }
 local command_slot_priority = { "v", "c", "x", "z" }
