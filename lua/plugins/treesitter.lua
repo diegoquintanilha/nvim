@@ -31,6 +31,15 @@ return {
 			"bash"
 		}
 
+		-- Convert parser names into Neovim filetypes
+		local filetypes = {}
+		for _, parser in ipairs(parsers) do
+			vim.list_extend(
+				filetypes,
+				vim.treesitter.language.get_filetypes(parser)
+			)
+		end
+
 		-- Install the above specified parsers
 		require("nvim-treesitter").install(parsers)
 
@@ -167,7 +176,7 @@ return {
 
 		-- Create a callback to run everytime a new file opens
 		vim.api.nvim_create_autocmd("FileType", {
-			pattern = parsers, -- Only run the callback for files that have a parser installed
+			pattern = filetypes, -- Only run the callback for the filetypes that have a parser installed
 			callback = function()
 				-- Enable syntax highlighting (syntax highligting is enabled by default if Treesitter is running)
 				vim.treesitter.start()
